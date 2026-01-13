@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Database Siswa</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 20px;
+        }
+
+        input,
+        button {
+            margin: 5px;
+            padding: 8px;
+        }
+
+        table {
+            border-collapse: collapse;
+            margin-top: 15px;
+            width: 100%;
+        }
+
+        table,
+        th,
+        td {
+            border: 1px solid black;
+        }
+
+        th,
+        td {
+            padding: 10px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Database Siswa</h2>
+
+    <input type="text" id="nis" placeholder="NIS">
+    <input type="text" id="nama" placeholder="Nama">
+    <input type="text" id="kelas" placeholder="Kelas">
+    <button onclick="simpan()">Simpan</button>
+
+    <table>
+        <thead>
+            <tr>
+                <th>NIS</th>
+                <th>Nama</th>
+                <th>Kelas</th>
+            </tr>
+        </thead>
+        <tbody id="dataSiswa"></tbody>
+    </table>
+
+    <script>
+        let siswa = JSON.parse(localStorage.getItem("siswa")) || [];
+
+        function simpan() {
+            let nis = document.getElementById("nis").value;
+            let nama = document.getElementById("nama").value;
+            let kelas = document.getElementById("kelas").value;
+
+            siswa.push({ nis, nama, kelas });
+            localStorage.setItem("siswa", JSON.stringify(siswa));
+
+            tampilkan();
+        }
+
+        function tampilkan() {
+            let tabel = document.getElementById("dataSiswa");
+            tabel.innerHTML = "";
+
+            siswa.forEach(s => {
+                tabel.innerHTML += `
+                <tr>
+                    <td>${s.nis}</td>
+                    <td>${s.nama}</td>
+                    <td>${s.kelas}</td>
+                </tr>
+            `;
+            });
+        }
+
+        tampilkan();
+    </script>
+
+</body>
+
+</html>
